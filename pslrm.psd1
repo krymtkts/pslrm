@@ -12,7 +12,7 @@
     RootModule = 'pslrm.psm1'
 
     # Version number of this module.
-    ModuleVersion = '0.0.1'
+    ModuleVersion = '0.0.2'
 
     # Supported PSEditions
     CompatiblePSEditions = @('Core', 'Desktop')
@@ -120,6 +120,17 @@
             # ReleaseNotes of this module
 
             ReleaseNotes = @'
+## [0.0.2] - 2026-11-28
+
+### Added
+
+- Add natural argument forwarding to `Invoke-PSLResource` with `-ArgumentTokens` for arrays.
+- Ship detailed help for public commands.
+
+### Fixed
+
+- Fix isolated `Invoke-PSLResource` to honor locked versions and restore `PSModulePath`.
+
 ## [0.0.1] - 2026-05-30
 
 ### Changed
