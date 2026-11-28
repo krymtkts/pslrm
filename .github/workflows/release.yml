@@ -186,7 +186,7 @@ jobs:
           Import-Module ./publish/pslrm/pslrm.psd1 -Force
 
           $releaseNotesPath = Join-Path $env:RUNNER_TEMP 'release-notes.md'
-          $releaseNotes = Get-KeepAChangelogEntry -ReleaseTag $env:RELEASE_TAG
+          $releaseNotes = Invoke-PSLResource Get-KeepAChangelogEntry '-ReleaseTag' $env:RELEASE_TAG
 
           Set-Content -LiteralPath $releaseNotesPath -Value $releaseNotes -NoNewline
           "release_notes_path=$releaseNotesPath" >> $env:GITHUB_OUTPUT
