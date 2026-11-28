@@ -7,9 +7,12 @@ This project uses prerelease versions such as 0.0.1-alpha.
 
 ## [Unreleased]
 
+## [0.0.2] - 2026-11-28
+
 ### Added
 
 - Add natural argument forwarding to `Invoke-PSLResource` with `-ArgumentTokens` for arrays.
+- Ship detailed help for public commands.
 
 ### Fixed
 
@@ -41,6 +44,7 @@ This project uses prerelease versions such as 0.0.1-alpha.
 
 ---
 
-[Unreleased]: https://github.com/krymtkts/pslrm/compare/v0.0.1...HEAD
+[Unreleased]: https://github.com/krymtkts/pslrm/compare/v0.0.2...HEAD
+[0.0.2]: https://github.com/krymtkts/pslrm/compare/v0.0.1...v0.0.2
 [0.0.1]: https://github.com/krymtkts/pslrm/compare/v0.0.1-alpha...v0.0.1
 [0.0.1-alpha]: https://github.com/krymtkts/pslrm/releases/tag/v0.0.1-alpha
