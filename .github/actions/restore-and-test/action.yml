@@ -21,20 +21,11 @@ runs:
       run: |
         gh extension install github/gh-actions-lock
         gh actions-lock --verify
-    - name: Prepare Microsoft.PowerShell.PSResourceGet for Windows PowerShell
-      shell: ${{ inputs.shell }}
-      if: inputs.shell == 'powershell'
-      run: |
-        Install-Module -Name Microsoft.PowerShell.PSResourceGet -Force -Scope CurrentUser -Repository PSGallery -SkipPublisherCheck
     - name: Prepare PSResourceRepository
-      # NOTE: This is a workaround for PSResourceGet failing to load the repository store, which causes the following error:
-      # Cannot retrieve the dynamic parameters for the cmdlet. Loading
-      # repository store failed: Could not find a part of the path
-      # '/home/runner/.local/share/PSResourceGet/PSResourceRepository.xml'.
       shell: ${{ inputs.shell }}
-      run: |
-        Get-PSResourceRepository -Name PSGallery
-        Set-PSResourceRepository -Name PSGallery -Trusted -ApiVersion V2
+      env:
+        SETUP_SHELL: ${{ inputs.shell }}
+      run: ./scripts/Initialize-PSResourceRepository.ps1 -Shell $env:SETUP_SHELL
     - name: Restore modules from PSGallery
       shell: ${{ inputs.shell }}
       run: |
