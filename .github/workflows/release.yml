@@ -84,8 +84,7 @@ jobs:
           }
 
           Import-Module Microsoft.PowerShell.PSResourceGet -ErrorAction Stop
-          Get-PSResourceRepository -Name PSGallery
-          Set-PSResourceRepository -Name PSGallery -Trusted -ApiVersion V2
+          ./scripts/Initialize-PSResourceRepository.ps1
 
           $module = Get-ChildItem -LiteralPath $env:GITHUB_WORKSPACE -Filter '*.psm1' -File | Select-Object -First 1
           if ($null -eq $module) {
@@ -102,8 +101,7 @@ jobs:
       - name: Restore modules from PSGallery
         if: github.event_name != 'workflow_dispatch' || inputs.mode == 'full'
         run: |
-          Get-PSResourceRepository -Name PSGallery
-          Set-PSResourceRepository -Name PSGallery -Trusted -ApiVersion V2
+          ./scripts/Initialize-PSResourceRepository.ps1
           Import-Module ./pslrm.psd1 -Force
           Restore-PSLResource
 
@@ -130,8 +128,7 @@ jobs:
 
       - name: Restore modules from PSGallery
         run: |
-          Get-PSResourceRepository -Name PSGallery
-          Set-PSResourceRepository -Name PSGallery -Trusted -ApiVersion V2
+          ./scripts/Initialize-PSResourceRepository.ps1
           Import-Module ./pslrm.psd1 -Force
           Restore-PSLResource
 
@@ -174,8 +171,7 @@ jobs:
 
       - name: Restore modules from PSGallery
         run: |
-          Get-PSResourceRepository -Name PSGallery
-          Set-PSResourceRepository -Name PSGallery -Trusted -ApiVersion V2
+          ./scripts/Initialize-PSResourceRepository.ps1
           Import-Module ./pslrm.psd1 -Force
           Restore-PSLResource
 
