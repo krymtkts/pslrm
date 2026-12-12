@@ -5,7 +5,7 @@
     }
     'Microsoft.PowerShell.PlatyPS' = @{
         'Repository' = 'PSGallery'
-        'Version' = '1.0.3'
+        'Version' = '1.0.4'
     }
     'PSKeepAChangelogTools' = @{
         'Repository' = 'PSGallery'
@@ -17,6 +17,6 @@
     }
     'Pester' = @{
         'Repository' = 'PSGallery'
-        'Version' = '6.2.0'
+        'Version' = '6.3.0'
     }
 }
